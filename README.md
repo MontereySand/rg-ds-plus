@@ -2,8 +2,6 @@
 
 Your last DS game is waiting on Home: box and title up top, a cartridge to pick below, and your usual folders right beside it.
 
-<img src="anbernic-readme-images/rg-ds-plus-home.png" width="520" alt="Two DS Plus screens: a demo game box above its cartridge and the DS library tile">
-
 *Home software capture with demo artwork substituted.*
 
 - Press **A** on the Home cartridge to use save slot **1** if it exists. No state? The game starts normally.
