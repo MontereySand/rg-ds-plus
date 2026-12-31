@@ -1,6 +1,6 @@
 # RG DS Plus · BananaOS Tweaks
 
-Your last DS game is waiting on Home: box and title up top, a cartridge to pick below, and your usual folders right beside it.
+Your most recent DS game is waiting on Home: box and title up top, a cartridge to pick below, and your usual folders right beside it.
 
 *Home software capture with demo artwork substituted.*
 
