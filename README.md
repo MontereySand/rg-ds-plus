@@ -1,18 +1,17 @@
-# RG DS Plus customizations for BananaOS
+# RG DS Plus · BananaOS Tweaks
 
-Unofficial changes for the **Anbernic RG DS Plus (RK3568)**, based on [BananaOS](https://github.com/Bananalinux/BananaLinux) by JorreFog and contributors. You need a working BananaOS setup already. This kit does not target the regular RG DS (RK3566). Follow BananaOS's own setup instructions for the base system.
+Your last DS game is waiting on Home: box and title up top, a cartridge to pick below, and your usual folders right beside it.
 
-These are source changes from the Update 24 work, not the private Update 24 firmware package. See [Porting and checks](PORTING.md) for the matching public source pins, affected components and safe tests. Both screens, launchers and save handling matter; a theme alone cannot implement all of this.
+<img src="anbernic-readme-images/rg-ds-plus-home.png" width="520" alt="Two DS Plus screens: a demo game box above its cartridge and the DS library tile">
 
-| Change | Where to look | What to check |
-|---|---|---|
-| Home shows the last DS title that exited normally | [Banana UI](patches/banana-ui.patch): `library.cpp`, `launch.h`, `layout.cpp` | First run has no seeded title. A normal DS exit can update Home; errors, signals and non-DS exits cannot. The ordinary folders remain. |
-| Home A can use protected manual slot 1 | [Banana UI](patches/banana-ui.patch), [session](patches/session.patch) and [BananaDS](patches/banana-ds.patch): `SlotOne::take`, launch helpers, emulator startup | No slot goes through ordinary launch; invalid or ambiguous saves must not be loaded or overwritten. Library A stays ordinary launch; Library L3 keeps the protected action. |
-| Shared pause controls and rate/save feedback | [Banana UI](patches/banana-ui.patch), [BananaDS](patches/banana-ds.patch), [BananaFront](patches/banana-front.patch) | The real rate is shown separately from its target; save success is not shown for a failed write. |
-| Cleaner transitions between launcher and game | [Banana UI](patches/banana-ui.patch), [BananaDS](patches/banana-ds.patch), [BananaFront](patches/banana-front.patch), [session](patches/session.patch) | Both screens may go briefly black on a handoff. Old menu or gameplay frames should not flash back. |
+*Home software capture with demo artwork substituted.*
 
-Choose one feature first. For the Home cover, reuse art from your own library and the existing box renderer in your theme. There is no cover pack, seeded title or personal theme in this repo.
+- Press **A** on the Home cartridge to use save slot **1** if it exists. No state? The game starts normally.
+- Exit a DS game normally and its cartridge takes the Home spot. Interrupted sessions leave it where it was.
+- Pause to save, load, or restart. Returning Home clears both screens before the library comes back.
 
-**For an agent:** “Read AGENTS.md and PORTING.md. Port the last-DS Home tile to my BananaOS checkout without changing normal library launches. Reuse my theme and existing save guard if present; test clean exit versus interrupted exit off-card.”
+## Under the hood
 
-No ROMs, BIOS, emulator executables, card images, firmware, real library art, settings backups, or saves are included. [Credits and licenses](NOTICE.md).
+Unofficial **Update 24** source patches for **RG DS Plus (RK3568)**, tested against [BananaOS v0.6.0.1](https://github.com/Bananalinux/BananaLinux/releases/tag/v0.6.0.1). Bring your own BananaOS setup and theme. Not for the regular RG DS. No installer, firmware, games, or saves included.
+
+[Porting guide](https://github.com/MontereySand/rg-ds-plus/blob/main/PORTING.md) · [Agent guide](https://github.com/MontereySand/rg-ds-plus/blob/main/AGENTS.md) · [Credits](https://github.com/MontereySand/rg-ds-plus/blob/main/NOTICE.md)
